@@ -1,0 +1,22 @@
+# /etc/default/nic-watchdog
+# Settings for nic-watchdog. Restart the service after editing:
+#   systemctl restart nic-watchdog
+
+# Interface to watch (see `ip -br link`).
+IFACE=nic0
+
+# Kernel driver to reload (see `ethtool -i nic0`, "driver:" line).
+DRIVER=e1000e
+
+# Seconds the link must stay down before the driver is reloaded.
+# Short drops that recover on their own are left alone.
+WAIT=90
+
+# Most reloads in a row while the link stays down. The count resets once the
+# link comes back. Stops a switch that is switched off all week from
+# reloading the driver all week.
+MAX_RELOADS=5
+
+# Command to run after the driver is back, to rebuild bridges and addresses.
+# ifreload is ifupdown2, which Proxmox VE uses. Leave empty to run nothing.
+POST_RELOAD="ifreload -a"

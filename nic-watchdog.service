@@ -1,0 +1,12 @@
+[Unit]
+Description=Reload the network driver when the NIC loses link
+Documentation=https://github.com/thatguy-za/nic-watchdog
+After=network.target
+
+[Service]
+ExecStart=/usr/local/sbin/nic-watchdog.sh
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
