@@ -60,8 +60,15 @@ Disabling EEE, TSO or GSO; changing link speed on the switch; PCI runtime power 
 
 ## Tested on
 
-HP EliteDesk 800 G6 Mini (I219-LM `8086:0d4c`), BIOS S21 02.22.00, Proxmox VE 9, kernel
-7.0.14-32-pve, with the cable pulled. Not yet tested through a real switch restart.
+Proxmox VE 9, kernel 7.0.14-32-pve, cable pulled for a few minutes:
+
+| Machine | NIC | BIOS | Result |
+|---|---|---|---|
+| HP EliteDesk 800 G6 Mini | I219-LM (11), `8086:0d4c` | S21 02.22.00 | Link never returned without the watchdog. With it: one reload at 90 s, link up about 20 s after reconnecting. |
+| Dell OptiPlex 7060 | I219-LM (7), `8086:15bb` | 1.32.0 | One reload at 90 s, link up at 1000 Mbps full on reconnect. |
+
+Not yet tested through a real switch restart. On the Dell, the first outage after a switch restart
+left the link up but the node unreachable, which a cable pull didn't reproduce.
 
 ## Licence
 
